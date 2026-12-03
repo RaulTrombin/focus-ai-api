@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.db import create_db_and_tables
-from app.routers import tasks
+from app.routers import tasks, weather
 
 
 @asynccontextmanager
@@ -13,6 +13,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Focus AI API", lifespan=lifespan)
+app.include_router(weather.router)
 app.include_router(tasks.router)
 
 
